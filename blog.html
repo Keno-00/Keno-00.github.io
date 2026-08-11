@@ -7,6 +7,7 @@
   <meta name="author" content="Keno Jose">
   <title>kenojose.site :: blog</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/window-controls.js" defer></script>
   <script src="js/marked.min.js"></script>
 </head>
 <body>
@@ -32,7 +33,9 @@
   });
 </script>
 
-<div id="window">
+<main id="desktop" hidden><button id="desktop-restore" class="desktop-shortcut" type="button" aria-label="Open kenojose.site"><span class="desktop-icon-mark" aria-hidden="true"></span><span>kenojose.site</span></button></main>
+<div id="taskbar" hidden><button id="taskbar-restore" class="taskbar-window" type="button">kenojose.site</button></div>
+<div id="window" tabindex="-1">
 
   <!-- TITLE BAR -->
   <div id="titlebar">
@@ -45,9 +48,9 @@
       <div id="titlebar-text">kenojose.site</div>
     </div>
     <div id="titlebar-buttons">
-      <div class="xp-btn min">_</div>
-      <div class="xp-btn max">□</div>
-      <div class="xp-btn close">✕</div>
+      <button id="minimize-window" class="xp-btn min" type="button" aria-label="Minimize window">_</button>
+      <button id="maximize-window" class="xp-btn max" type="button" aria-label="Toggle maximized window" aria-pressed="false">□</button>
+      <button id="close-window" class="xp-btn close" type="button" aria-label="Close window">×</button>
     </div>
   </div>
 
@@ -81,7 +84,6 @@
         <p>
           <span class="online-dot"></span>online<br><br>
           ECE · PUP Manila<br>
-          4th year<br><br>
           im from Rizal PH.
         </p>
       </div>
@@ -91,7 +93,8 @@
         <ul>
           <li><a href="index.html">← home</a></li>
           <li><a href="index.html#about">about me</a></li>
-          <li><a href="index.html#cv-section">curriculum vitae</a></li>
+          <li><a href="cv.html">curriculum vitae</a></li>
+          <li><a href="research.html">research</a></li>
           <li><a href="projects.html">projects</a></li>
         </ul>
       </div>

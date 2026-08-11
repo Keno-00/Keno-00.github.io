@@ -7,6 +7,7 @@
   <meta name="author" content="Keno Jose">
   <title>kenojose.site :: projects</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/window-controls.js" defer></script>
   <style>
     /* PROJECT GALLERY */
     .projects-gallery {
@@ -59,6 +60,15 @@
       color: #444;
       line-height: 1.7;
       margin-bottom: 14px;
+    }
+
+    .project-thumbnail {
+      display: block;
+      width: 100%;
+      height: 145px;
+      margin-bottom: 12px;
+      border: 1px solid #7a96c2;
+      object-fit: cover;
     }
 
     .project-card .tech-stack {
@@ -136,7 +146,9 @@
   });
 </script>
 
-<div id="window">
+<main id="desktop" hidden><button id="desktop-restore" class="desktop-shortcut" type="button" aria-label="Open kenojose.site"><span class="desktop-icon-mark" aria-hidden="true"></span><span>kenojose.site</span></button></main>
+<div id="taskbar" hidden><button id="taskbar-restore" class="taskbar-window" type="button">kenojose.site</button></div>
+<div id="window" tabindex="-1">
 
   <!-- TITLE BAR -->
   <div id="titlebar">
@@ -149,9 +161,9 @@
       <div id="titlebar-text">kenojose.site</div>
     </div>
     <div id="titlebar-buttons">
-      <div class="xp-btn min">_</div>
-      <div class="xp-btn max">□</div>
-      <div class="xp-btn close">✕</div>
+      <button id="minimize-window" class="xp-btn min" type="button" aria-label="Minimize window">_</button>
+      <button id="maximize-window" class="xp-btn max" type="button" aria-label="Toggle maximized window" aria-pressed="false">□</button>
+      <button id="close-window" class="xp-btn close" type="button" aria-label="Close window">×</button>
     </div>
   </div>
 
@@ -185,7 +197,6 @@
         <p>
           <span class="online-dot"></span>online<br><br>
           ECE · PUP Manila<br>
-          4th year<br><br>
           im from Rizal PH.
         </p>
       </div>
@@ -195,7 +206,8 @@
         <ul>
           <li><a href="index.html">← home</a></li>
           <li><a href="index.html#about">about me</a></li>
-          <li><a href="index.html#cv-section">curriculum vitae</a></li>
+          <li><a href="cv.html">curriculum vitae</a></li>
+          <li><a href="research.html">research</a></li>
           <li><a href="blog.html">blog</a></li>
         </ul>
       </div>
@@ -221,6 +233,7 @@
         <!-- MHRQI -->
         <div class="project-card">
           <div>
+            <img class="project-thumbnail" src="assets/projects/mhrqi.gif" alt="MHRQI research paper preview">
             <h3>MHRQI</h3>
             <p class="tagline">multiscale hierarchical representation of quantum images</p>
             <p>a quantum image representation using recursive subdivision for multiscale and hierarchical operations on images.</p>
@@ -239,6 +252,7 @@
         <!-- QARQI -->
         <div class="project-card">
           <div>
+            <img class="project-thumbnail" src="assets/projects/qarqi.gif" alt="QARQI research paper preview">
             <h3>QARQI</h3>
             <p class="tagline">quadrant amplitude representation of quantum images</p>
             <p>a quantum image representation using assumed infinite levels of qudit states to make the register count constant.</p>
@@ -257,6 +271,7 @@
         <!-- PAILON XR -->
         <div class="project-card">
           <div>
+            <img class="project-thumbnail" src="assets/projects/pailon-xr.gif" alt="Pailon XR studio interface preview">
             <h3>Pailon XR</h3>
             <p class="tagline">fullstack VR classroom LMS platform</p>
             <p>an integrated VR learning management system with studio for lesson creation, host server for local LAN delivery, and VR/MR client for immersive classroom experiences with AI NPCs, interactive 3D objects, and assessments.</p>
@@ -266,6 +281,41 @@
               <span class="tech-tag">LMS</span>
               <span class="tech-tag">AI</span>
             </div>
+          </div>
+        </div>
+
+        <!-- AIMOTO -->
+        <div class="project-card">
+          <div>
+            <img class="project-thumbnail" src="assets/projects/aimoto.gif" alt="AImoto website preview">
+            <h3>AImoto</h3>
+            <p class="tagline">local AI workspace</p>
+            <p>a local, human-controlled workspace for planning and building projects with AI assistance.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">AI</span>
+              <span class="tech-tag">Local-first</span>
+              <span class="tech-tag">Developer Tools</span>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://aimoto.dado.ph" target="_blank">page →</a>
+          </div>
+        </div>
+
+        <!-- DADO -->
+        <div class="project-card">
+          <div>
+            <h3>Dado</h3>
+            <p class="tagline">my business</p>
+            <p>an early-stage research and AI technology startup.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">Research</span>
+              <span class="tech-tag">AI</span>
+              <span class="tech-tag">Startup</span>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://dado.ph" target="_blank">page →</a>
           </div>
         </div>
 
@@ -311,6 +361,7 @@
           <!-- TUTOKBOT -->
           <div class="project-card">
             <div>
+              <img class="project-thumbnail" src="assets/projects/tutokbot.gif" alt="Tutokbot object detection demo">
               <h3>tutokbot</h3>
               <p class="tagline">real-time object detection and automation system</p>
               <p>real-time humanoid detection using YOLOv8 computer vision with Arduino-based mouse control for precision targeting and automation tasks.</p>

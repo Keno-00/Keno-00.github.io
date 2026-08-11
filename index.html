@@ -7,6 +7,7 @@
   <meta name="author" content="Keno Jose">
   <title>kenojose.site</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/window-controls.js" defer></script>
 </head>
 <body>
 
@@ -15,41 +16,39 @@
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const sidebar = document.getElementById('sidebar');
     
-    hamburgerBtn.addEventListener('click', function() {
-      hamburgerBtn.classList.toggle('active');
-      sidebar.classList.toggle('active');
-    });
-
-    // Close sidebar when clicking on a link
-    const sidebarLinks = sidebar.querySelectorAll('a');
-    sidebarLinks.forEach(link => {
-      link.addEventListener('click', function() {
-        hamburgerBtn.classList.remove('active');
-        sidebar.classList.remove('active');
-      });
-    });
-
-    // Toggle CV preview
-    const toggleCvBtn = document.getElementById('toggle-cv-preview');
-    const cvPreviewContainer = document.getElementById('cv-preview-container');
-
-    if (toggleCvBtn && cvPreviewContainer) {
-      toggleCvBtn.addEventListener('click', function() {
-        if (cvPreviewContainer.classList.contains('cv-preview-hidden')) {
-          cvPreviewContainer.classList.remove('cv-preview-hidden');
-          cvPreviewContainer.classList.add('cv-preview-visible');
-          toggleCvBtn.innerHTML = '<span>✕</span> Close Preview';
-        } else {
-          cvPreviewContainer.classList.remove('cv-preview-visible');
-          cvPreviewContainer.classList.add('cv-preview-hidden');
-          toggleCvBtn.innerHTML = '<span>🔍</span> Preview Online';
-        }
+    if (hamburgerBtn && sidebar) {
+      hamburgerBtn.addEventListener('click', function() {
+        hamburgerBtn.classList.toggle('active');
+        sidebar.classList.toggle('active');
       });
     }
+
+    // Close sidebar when clicking on a link
+    if (sidebar) {
+      const sidebarLinks = sidebar.querySelectorAll('a');
+      sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburgerBtn.classList.remove('active');
+          sidebar.classList.remove('active');
+        });
+      });
+    }
+
   });
 </script>
 
-<div id="window">
+<main id="desktop" hidden>
+  <button id="desktop-restore" class="desktop-shortcut" type="button" aria-label="Open kenojose.site">
+    <span class="desktop-icon-mark" aria-hidden="true"></span>
+    <span>kenojose.site</span>
+  </button>
+</main>
+
+<div id="taskbar" hidden>
+  <button id="taskbar-restore" class="taskbar-window" type="button">kenojose.site</button>
+</div>
+
+<div id="window" tabindex="-1">
 
   <!-- TITLE BAR -->
   <div id="titlebar">
@@ -62,9 +61,9 @@
       <div id="titlebar-text">kenojose.site</div>
     </div>
     <div id="titlebar-buttons">
-      <div class="xp-btn min">_</div>
-      <div class="xp-btn max">□</div>
-      <div class="xp-btn close">✕</div>
+      <button id="minimize-window" class="xp-btn min" type="button" aria-label="Minimize window">_</button>
+      <button id="maximize-window" class="xp-btn max" type="button" aria-label="Toggle maximized window" aria-pressed="false">□</button>
+      <button id="close-window" class="xp-btn close" type="button" aria-label="Close window">×</button>
     </div>
   </div>
 
@@ -98,7 +97,6 @@
         <p>
           <span class="online-dot"></span>online<br><br>
           ECE · PUP Manila<br>
-          4th year<br><br>
           im from Rizal PH.
         </p>
       </div>
@@ -107,7 +105,8 @@
         <h3>navigation</h3>
         <ul>
           <li><a href="#about">about me</a></li>
-          <li><a href="#cv-section">curriculum vitae</a></li>
+          <li><a href="cv.html">curriculum vitae</a></li>
+          <li><a href="research.html">research</a></li>
           <li><a href="projects.html">projects</a></li>
           <li><a href="blog.html">blog</a></li>
         </ul>
@@ -127,39 +126,19 @@
     <!-- MAIN -->
     <div id="main">
 
+      <!-- HOME DIRECTORY -->
+      <div class="sec-head">welcome</div>
+      <p class="home-welcome">
+        this is my personal site. you can read <a href="#about">about me</a> to learn who i am and what i work on. my <a href="cv.html">curriculum vitae</a> contains my education, experience, and skills. if you want to read my <a href="research.html">research</a>, please click that. some works may be published and some may not, but the manuscripts are hosted on my personal site. my <a href="projects.html">projects</a> range from personal projects to technical experience. my <a href="blog.html">blog</a> is written occasionally from time to time and is mostly nonsensical, but i think some people might or might not appreciate it :D. you can also <a href="#guestbook">contact me</a> directly.
+      </p>
+
       <!-- ABOUT -->
       <a name="about"></a>
       <div class="sec-head">about me</div>
       <div class="about-text">
         <p>
-          Hello I am Keno S. Jose. I am a final year BS Electronics Engineering student. In programming, I have been self-taught since 2017 in embedded systems, robotics, AI, image processing, and backend development, alongside formal programming classes through workshops and college.
+          Hello I am Keno S. Jose. I am a graduate of Bachelor of Science in Electronics Engineering. In programming, I have been self-taught since 2017 in embedded systems, robotics, AI, image processing, and backend development, alongside formal programming classes through workshops and college.
         </p>
-      </div>
-
-      <!-- CV CARD -->
-      <a name="cv"></a>
-      <div id="cv-section" class="cv-card">
-        <div class="cv-header">
-          <span class="cv-icon">📄</span>
-          <span class="cv-title">curriculum vitae</span>
-        </div>
-        <p class="cv-desc">
-          View or download my official CV / resume to learn more about my background, research, technical skills, and projects.
-        </p>
-        <div class="cv-actions">
-          <a href="assets/CV.pdf" target="_blank" class="xp-btn-action">
-            <span>👁️</span> View CV (PDF)
-          </a>
-          <a href="assets/CV.pdf" download="Keno_Jose_CV.pdf" class="xp-btn-action">
-            <span>📥</span> Download CV
-          </a>
-          <button type="button" id="toggle-cv-preview" class="xp-btn-action">
-            <span>🔍</span> Preview Online
-          </button>
-        </div>
-        <div id="cv-preview-container" class="cv-preview-hidden">
-          <iframe id="cv-iframe" src="assets/CV.pdf" title="Keno Jose CV Preview"></iframe>
-        </div>
       </div>
 
       <!-- CONTACT -->
@@ -171,7 +150,8 @@
       </div>
 
       <p style="font-size:11px; font-family:'Tahoma', sans-serif; color:#333; padding:4px;">
-        <strong>email:</strong> <a href="mailto:kenojose00@gmail.com">kenojose00@gmail.com</a>
+        <strong>email:</strong> <a href="mailto:kenojose00@gmail.com">kenojose00@gmail.com</a><br>
+        <a href="mailto:keno.jose@dado.ph">keno.jose@dado.ph</a>
       </p>
 
       <p style="font-size:11px; font-family:'Tahoma', sans-serif; color:#333; padding:4px;">
