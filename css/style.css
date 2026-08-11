@@ -84,12 +84,10 @@ body.window-maximized #window {
 
 .desktop-icon-mark {
   display: block;
-  width: 34px;
-  height: 34px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #dff2ff 0 16%, #4a9fe8 18% 48%, #1e5fa8 50% 100%);
-  box-shadow: 1px 1px 0 #000;
+  width: 48px;
+  height: 48px;
+  background: url('../assets/internet-explorer-icon.png') center / contain no-repeat;
+  filter: drop-shadow(1px 1px 0 #000);
 }
 
 #taskbar {
@@ -138,9 +136,7 @@ body.window-maximized #window {
 #titlebar-icon {
   width: 16px;
   height: 16px;
-  background: #ffcc00;
-  border-radius: 50%;
-  border: 1px solid #cc9900;
+  background: url('../assets/internet-explorer-icon.png') center / contain no-repeat;
 }
 
 #titlebar-text {
