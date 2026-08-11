@@ -1,5 +1,11 @@
 /* kenojose.site - Windows XP Themed Personal Website */
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+@font-face {
+  font-family: 'Keno UI';
+  src: url('../assets/fonts/arimo-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 /* RESET */
 * { 
@@ -10,7 +16,7 @@
 
 body {
   overflow: hidden;
-  font-family: 'Tahoma', sans-serif;
+  font-family: 'Keno UI', Arial, sans-serif;
   background: url('../assets/background.jpg') center/cover no-repeat fixed;
   background-color: #008080;
   height: 100vh;
@@ -18,6 +24,14 @@ body {
   align-items: center;
   justify-content: center;
   padding: 14px;
+}
+
+/* Use the bundled UI font so the site has the same typeface in every browser. */
+#window,
+#window *,
+.desktop-shortcut,
+.taskbar-window {
+  font-family: 'Keno UI', Arial, sans-serif;
 }
 
 /* WINDOW CHROME */
