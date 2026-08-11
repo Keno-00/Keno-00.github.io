@@ -28,6 +28,24 @@
         sidebar.classList.remove('active');
       });
     });
+
+    // Toggle CV preview
+    const toggleCvBtn = document.getElementById('toggle-cv-preview');
+    const cvPreviewContainer = document.getElementById('cv-preview-container');
+
+    if (toggleCvBtn && cvPreviewContainer) {
+      toggleCvBtn.addEventListener('click', function() {
+        if (cvPreviewContainer.classList.contains('cv-preview-hidden')) {
+          cvPreviewContainer.classList.remove('cv-preview-hidden');
+          cvPreviewContainer.classList.add('cv-preview-visible');
+          toggleCvBtn.innerHTML = '<span>✕</span> Close Preview';
+        } else {
+          cvPreviewContainer.classList.remove('cv-preview-visible');
+          cvPreviewContainer.classList.add('cv-preview-hidden');
+          toggleCvBtn.innerHTML = '<span>🔍</span> Preview Online';
+        }
+      });
+    }
   });
 </script>
 
@@ -89,6 +107,7 @@
         <h3>navigation</h3>
         <ul>
           <li><a href="#about">about me</a></li>
+          <li><a href="#cv-section">curriculum vitae</a></li>
           <li><a href="projects.html">projects</a></li>
           <li><a href="blog.html">blog</a></li>
         </ul>
@@ -115,6 +134,32 @@
         <p>
           Hello I am Keno S. Jose. I am a final year BS Electronics Engineering student. In programming, I have been self-taught since 2017 in embedded systems, robotics, AI, image processing, and backend development, alongside formal programming classes through workshops and college.
         </p>
+      </div>
+
+      <!-- CV CARD -->
+      <a name="cv"></a>
+      <div id="cv-section" class="cv-card">
+        <div class="cv-header">
+          <span class="cv-icon">📄</span>
+          <span class="cv-title">curriculum vitae</span>
+        </div>
+        <p class="cv-desc">
+          View or download my official CV / resume to learn more about my background, research, technical skills, and projects.
+        </p>
+        <div class="cv-actions">
+          <a href="assets/CV.pdf" target="_blank" class="xp-btn-action">
+            <span>👁️</span> View CV (PDF)
+          </a>
+          <a href="assets/CV.pdf" download="Keno_Jose_CV.pdf" class="xp-btn-action">
+            <span>📥</span> Download CV
+          </a>
+          <button type="button" id="toggle-cv-preview" class="xp-btn-action">
+            <span>🔍</span> Preview Online
+          </button>
+        </div>
+        <div id="cv-preview-container" class="cv-preview-hidden">
+          <iframe id="cv-iframe" src="assets/CV.pdf" title="Keno Jose CV Preview"></iframe>
+        </div>
       </div>
 
       <!-- CONTACT -->
